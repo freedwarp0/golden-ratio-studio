@@ -3,73 +3,198 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Название вашей игры</title>
+  <title>GOLDEN RATIO</title>
   <style>
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 20px;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #121212;
-      color: #e0e0e0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #111111;
+      color: #f4f1ea;
+      font-family: "Courier New", Courier, monospace;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Шапка */
+    header {
+      border-bottom: 2px solid #f4f1ea;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
     }
-    .game-box {
-      width: 100%;
-      max-width: 800px;
-      aspect-ratio: 4 / 3;
-      background: #000;
-      border-radius: 8px;
-      overflow: hidden;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #ffcc00;
     }
-    .ad-slot {
+
+    .ver {
+      font-size: 12px;
+      color: #888;
+      border: 1px solid #444;
+      padding: 2px 6px;
+    }
+
+    /* Карточка игры */
+    .game-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: #1a1a1a;
+      border: 2px solid #f4f1ea;
+      box-shadow: 6px 6px 0px #ffcc00;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .game-link:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 4px 4px 0px #ffcc00;
+    }
+
+    .game-link:active {
+      transform: translate(6px, 6px);
+      box-shadow: 0px 0px 0px #ffcc00;
+    }
+
+    .cover {
       width: 100%;
-      max-width: 800px;
-      min-height: 90px;
-      margin: 20px 0;
-      background: #1e1e1e;
+      height: 180px;
+      background: #222;
+      border-bottom: 2px solid #f4f1ea;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 8px;
-      color: #666;
-      font-size: 14px;
+      position: relative;
+      overflow: hidden;
     }
-    .info {
-      max-width: 800px;
-      width: 100%;
-      line-height: 1.6;
+
+    /* Сетка на фоне обложки */
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .cover-text {
+      position: relative;
+      font-size: 22px;
+      font-weight: bold;
+      color: #ffcc00;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 2px dashed #ffcc00;
+      padding: 10px 16px;
+      background: #111;
+    }
+
+    .meta {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meta h2 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .meta p {
+      font-size: 13px;
       color: #aaa;
     }
-    h1, h2 {
-      color: #fff;
-      margin-bottom: 10px;
+
+    .btn {
+      background: #ffcc00;
+      color: #111;
+      font-weight: 900;
+      padding: 10px 16px;
+      border: 2px solid #111;
+      text-transform: uppercase;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .ad-box {
+      margin-top: 32px;
+      min-height: 50px;
+      display: flex;
+      justify-content: center;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #555;
+      margin-top: 24px;
     }
   </style>
 </head>
 <body>
 
-  <div class="game-box">
-    <iframe src="game.html" allowfullscreen></iframe>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <!-- Жёсткий геометрический логотип Golden Ratio -->
+        <svg width="42" height="26" viewBox="0 0 162 100" fill="none">
+          <rect x="2" y="2" width="158" height="96" stroke="#ffcc00" stroke-width="6"/>
+          <line x1="100" y1="2" x2="100" y2="98" stroke="#ffcc00" stroke-width="5"/>
+          <line x1="100" y1="62" x2="160" y2="62" stroke="#ffcc00" stroke-width="5"/>
+          <line x1="124" y1="62" x2="124" y2="98" stroke="#ffcc00" stroke-width="5"/>
+        </svg>
+        <h1>GOLDEN RATIO</h1>
+      </div>
+      <span class="ver">v1.0</span>
+    </header>
+
+    <main>
+      <a href="burmalda.html" class="game-link">
+        <div class="cover">
+          <!-- Сюда можно поставить <img src="cover.png" style="width:100%;height:100%;object-fit:cover;"> -->
+          <div class="cover-text">СПАСЕНИЕ МАМЫ ПТИЦЫ</div>
+        </div>
+        <div class="meta">
+          <div>
+            <h2>Спасение мамы птицы</h2>
+            <p>Аркада // HTML5</p>
+          </div>
+          <span class="btn">СТАРТ &gt;</span>
+        </div>
+      </a>
+    </main>
+
+    <div class="ad-box" id="ad-slot"></div>
   </div>
 
-  <div class="ad-slot">
-    <!-- Сюда вставите код рекламного блока РСЯ или AdSense -->
-    Место для рекламы
-  </div>
-
-  <div class="info">
-    <h1>Название игры</h1>
-    <p>Краткое описание сюжета и цели игры в пару предложений. Это нужно, чтобы поисковики и рекламные сети понимали тематику страницы.</p>
-    <h2>Управление</h2>
-    <p>Стрелки или WASD — движение. Пробел — действие.</p>
-  </div>
+  <footer>GOLDEN RATIO // 2026</footer>
 
 </body>
 </html>
